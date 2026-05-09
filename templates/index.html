@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Realtime Chat App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="chat-header">
+      <div class="header-left">
+        <h1>Realtime Chat</h1>
+        <p id="online-status">Online: 0</p>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+        Dark Mode
+      </button>
+    </header>
+
+    <main class="chat-main">
+      <section id="messages" class="messages" aria-live="polite"></section>
+      <p id="typing-indicator" class="typing-indicator"></p>
+    </main>
+
+    <footer class="chat-footer">
+      <div class="inputs-grid">
+        <input
+          id="username-input"
+          type="text"
+          placeholder="Enter your username"
+          maxlength="20"
+          autocomplete="off"
+        />
+        <input
+          id="message-input"
+          type="text"
+          placeholder="Type a message"
+          maxlength="500"
+          autocomplete="off"
+        />
+        <button id="send-btn" type="button">Send</button>
+      </div>
+      <small class="helper-text">Tip: Press Enter to send message.</small>
+    </footer>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
